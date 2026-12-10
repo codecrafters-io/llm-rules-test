@@ -22,12 +22,13 @@ if [[ "$EVENT_NAME" == "pull_request" ]]; then
   while :; do
     resp="$(curl -sS -H "Authorization: Bearer $GITHUB_TOKEN" \
       "https://api.github.com/repos/${OWNER_REPO}/pulls/${PR_NUMBER}/files?per_page=100&page=$page")"
-    page_files="$(echo "$resp" | jq -r '.[].filename')"
-    [[ -z "$page_files" ]] && break
+    page_count="$(echo "$resp" | jq 'length')"
+    [[ "$page_count" == "0" ]] && break
+    page_files="$(echo "$resp" | jq -r '.[] | select(.status != "removed") | .filename')"
     while IFS= read -r f; do
       [[ -n "$f" ]] && files+=("$f")
     done <<< "$page_files"
-    (( ${#files[@]} < 100*page )) && break
+    (( page_count < 100 )) && break
     ((page++))
   done
 
