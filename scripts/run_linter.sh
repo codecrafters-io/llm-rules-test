@@ -6,7 +6,7 @@ set -euo pipefail
 : "${LINTER_DIR:?LINTER_DIR is required}"     # e.g. tools/llm-linter
 : "${ZLIST:?ZLIST is required}"               # null-delimited list of files
 : "${LLM_RULE_EVALUATOR_OPENAI_API_KEY:?LLM_RULE_EVALUATOR_OPENAI_API_KEY is required}"
-: "${MODEL:=gpt-5}"
+: "${MODEL:=gpt-6.2-sol}"
 OUT_EXITCODE="${OUT_EXITCODE:-${GITHUB_OUTPUT:-/tmp/llm-lint.outputs}}"
 
 cd "$LINTER_DIR"
