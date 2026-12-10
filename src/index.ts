@@ -23,7 +23,7 @@ const client = new OpenAI({
   apiKey: process.env.LLM_RULE_EVALUATOR_OPENAI_API_KEY!,
 });
 
-const DEFAULT_MODEL = 'gpt-5';
+const DEFAULT_MODEL = 'gpt-6.2-sol';
 const DEFAULT_REPORT_PATH = path.resolve(process.cwd(), 'reports/lint.json');
 
 // ---------- CLI args ----------
@@ -80,7 +80,6 @@ async function callModel(userContent: string) {
     try {
       const resp = await client.chat.completions.create({
         model: MODEL,
-        temperature: 1,
         response_format: { type: 'json_object' },
         messages: [
           {
